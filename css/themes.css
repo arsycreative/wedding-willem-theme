@@ -1,0 +1,284 @@
+/* ============================================================
+   COLOR THEMES — Premium Wedding Template
+   4 themes × 2 modes (light/dark) = 8 variants
+   ============================================================ */
+
+/* ════════════════════════════════════════
+   THEME 1: LUXURY (Gold & Obsidian)
+   ════════════════════════════════════════ */
+[data-theme="luxury"][data-mode="light"] {
+  --accent:         #c8a96e;
+  --accent-dark:    #9c7d48;
+  --accent-light:   #e4cfa0;
+  --accent-muted:   #f4eedf;
+  --accent-text:    #1a1208;
+  --accent-shadow:  rgba(200,169,110,0.35);
+  --accent-glow:    rgba(200,169,110,0.12);
+
+  --bg:             #faf8f4;
+  --surface:        #ffffff;
+  --surface-variant:#f4f0e8;
+  --border:         #e8dfc8;
+
+  --text:           #1a1510;
+  --text-muted:     #7a6e5c;
+
+  --nav-bg:         rgba(250,248,244,0.92);
+  --story-bg:       #1a1208;
+  --story-grad-1:   #1a1208;
+  --story-grad-2:   #2d2010;
+  --quote-bg:       linear-gradient(145deg, #1a1208 0%, #2d2010 100%);
+  --quote-text:     #f4eedf;
+  --wishes-bg-1:    #1a1208;
+  --wishes-bg-2:    #2d2010;
+  --footer-bg:      #1a1208;
+  --footer-text:    #f4eedf;
+  --footer-text-muted: rgba(244,238,223,0.55);
+
+  --hero-bg-1:      #1a1208;
+  --hero-bg-2:      #2d2010;
+  --hero-bg-3:      #1a1208;
+}
+[data-theme="luxury"][data-mode="dark"] {
+  --accent:         #c8a96e;
+  --accent-dark:    #9c7d48;
+  --accent-light:   #e4cfa0;
+  --accent-muted:   #2d2515;
+  --accent-text:    #1a1208;
+  --accent-shadow:  rgba(200,169,110,0.3);
+  --accent-glow:    rgba(200,169,110,0.1);
+
+  --bg:             #0e0b06;
+  --surface:        #1a1510;
+  --surface-variant:#221c10;
+  --border:         #2d2515;
+
+  --text:           #f0e8d8;
+  --text-muted:     #8a7a62;
+
+  --nav-bg:         rgba(14,11,6,0.94);
+  --story-bg:       #070503;
+  --story-grad-1:   #070503;
+  --story-grad-2:   #0e0b06;
+  --quote-bg:       linear-gradient(145deg, #070503 0%, #0e0b06 100%);
+  --quote-text:     #f0e8d8;
+  --wishes-bg-1:    #070503;
+  --wishes-bg-2:    #0e0b06;
+  --footer-bg:      #070503;
+  --footer-text:    #f0e8d8;
+  --footer-text-muted: rgba(240,232,216,0.4);
+
+  --hero-bg-1:      #0e0b06;
+  --hero-bg-2:      #1a1208;
+  --hero-bg-3:      #0e0b06;
+}
+
+/* ════════════════════════════════════════
+   THEME 2: FLORAL (Rose & Mauve)
+   ════════════════════════════════════════ */
+[data-theme="floral"][data-mode="light"] {
+  --accent:         #c4768d;
+  --accent-dark:    #9b4f6a;
+  --accent-light:   #e8b4c4;
+  --accent-muted:   #fdf0f3;
+  --accent-text:    #fff;
+  --accent-shadow:  rgba(196,118,141,0.35);
+  --accent-glow:    rgba(196,118,141,0.12);
+
+  --bg:             #fdf7f8;
+  --surface:        #ffffff;
+  --surface-variant:#fdf0f3;
+  --border:         #f0d8de;
+
+  --text:           #2a1520;
+  --text-muted:     #8a6070;
+
+  --nav-bg:         rgba(253,247,248,0.92);
+  --story-bg:       #3d1f2d;
+  --story-grad-1:   #3d1f2d;
+  --story-grad-2:   #5c3d4e;
+  --quote-bg:       linear-gradient(145deg, #3d1f2d 0%, #5c3d4e 100%);
+  --quote-text:     #fdf0f3;
+  --wishes-bg-1:    #3d1f2d;
+  --wishes-bg-2:    #5c3d4e;
+  --footer-bg:      #3d1f2d;
+  --footer-text:    #fdf0f3;
+  --footer-text-muted: rgba(253,240,243,0.55);
+
+  --hero-bg-1:      #3d1f2d;
+  --hero-bg-2:      #5c3d4e;
+  --hero-bg-3:      #3d1f2d;
+}
+[data-theme="floral"][data-mode="dark"] {
+  --accent:         #e8a4bc;
+  --accent-dark:    #c4768d;
+  --accent-light:   #f5ccd8;
+  --accent-muted:   #2a1520;
+  --accent-text:    #1a0812;
+  --accent-shadow:  rgba(232,164,188,0.3);
+  --accent-glow:    rgba(232,164,188,0.1);
+
+  --bg:             #150910;
+  --surface:        #1e1016;
+  --surface-variant:#261520;
+  --border:         #321828;
+
+  --text:           #f5e8ee;
+  --text-muted:     #8a5f72;
+
+  --nav-bg:         rgba(21,9,16,0.94);
+  --story-bg:       #0c0508;
+  --story-grad-1:   #0c0508;
+  --story-grad-2:   #150910;
+  --quote-bg:       linear-gradient(145deg, #0c0508 0%, #150910 100%);
+  --quote-text:     #f5e8ee;
+  --wishes-bg-1:    #0c0508;
+  --wishes-bg-2:    #150910;
+  --footer-bg:      #0c0508;
+  --footer-text:    #f5e8ee;
+  --footer-text-muted: rgba(245,232,238,0.4);
+
+  --hero-bg-1:      #150910;
+  --hero-bg-2:      #260d1a;
+  --hero-bg-3:      #150910;
+}
+
+/* ════════════════════════════════════════
+   THEME 3: MINIMALIST (Sage & Linen)
+   ════════════════════════════════════════ */
+[data-theme="minimalist"][data-mode="light"] {
+  --accent:         #7a9e7e;
+  --accent-dark:    #5a7d5e;
+  --accent-light:   #b5d4b8;
+  --accent-muted:   #f2f7f2;
+  --accent-text:    #fff;
+  --accent-shadow:  rgba(122,158,126,0.35);
+  --accent-glow:    rgba(122,158,126,0.12);
+
+  --bg:             #f8f7f2;
+  --surface:        #ffffff;
+  --surface-variant:#f2f7f2;
+  --border:         #dde8dd;
+
+  --text:           #1a2a1c;
+  --text-muted:     #6a806c;
+
+  --nav-bg:         rgba(248,247,242,0.92);
+  --story-bg:       #1a2a1c;
+  --story-grad-1:   #1a2a1c;
+  --story-grad-2:   #2c3e2d;
+  --quote-bg:       linear-gradient(145deg, #1a2a1c 0%, #2c3e2d 100%);
+  --quote-text:     #f2f7f2;
+  --wishes-bg-1:    #2c3e2d;
+  --wishes-bg-2:    #1a2a1c;
+  --footer-bg:      #1a2a1c;
+  --footer-text:    #f2f7f2;
+  --footer-text-muted: rgba(242,247,242,0.55);
+
+  --hero-bg-1:      #2c3e2d;
+  --hero-bg-2:      #3d5540;
+  --hero-bg-3:      #2c3e2d;
+}
+[data-theme="minimalist"][data-mode="dark"] {
+  --accent:         #9dba9f;
+  --accent-dark:    #7a9e7e;
+  --accent-light:   #c3d8c5;
+  --accent-muted:   #1a251b;
+  --accent-text:    #0f180f;
+  --accent-shadow:  rgba(157,186,159,0.3);
+  --accent-glow:    rgba(157,186,159,0.1);
+
+  --bg:             #0e140e;
+  --surface:        #151e15;
+  --surface-variant:#1a251b;
+  --border:         #243026;
+
+  --text:           #e8f0e8;
+  --text-muted:     #6a8a6c;
+
+  --nav-bg:         rgba(14,20,14,0.94);
+  --story-bg:       #080c08;
+  --story-grad-1:   #080c08;
+  --story-grad-2:   #0e140e;
+  --quote-bg:       linear-gradient(145deg, #080c08 0%, #0e140e 100%);
+  --quote-text:     #e8f0e8;
+  --wishes-bg-1:    #080c08;
+  --wishes-bg-2:    #0e140e;
+  --footer-bg:      #080c08;
+  --footer-text:    #e8f0e8;
+  --footer-text-muted: rgba(232,240,232,0.4);
+
+  --hero-bg-1:      #0e140e;
+  --hero-bg-2:      #151e15;
+  --hero-bg-3:      #0e140e;
+}
+
+/* ════════════════════════════════════════
+   THEME 4: TRADITIONAL (Navy & Champagne)
+   ════════════════════════════════════════ */
+[data-theme="traditional"][data-mode="light"] {
+  --accent:         #b89a3e;
+  --accent-dark:    #8a7428;
+  --accent-light:   #d4be7a;
+  --accent-muted:   #faf6e8;
+  --accent-text:    #1b1000;
+  --accent-shadow:  rgba(184,154,62,0.35);
+  --accent-glow:    rgba(184,154,62,0.12);
+
+  --bg:             #f6f8fc;
+  --surface:        #ffffff;
+  --surface-variant:#eef2f8;
+  --border:         #d0d8e8;
+
+  --text:           #101828;
+  --text-muted:     #4a5c78;
+
+  --nav-bg:         rgba(246,248,252,0.92);
+  --story-bg:       #0f1f42;
+  --story-grad-1:   #0f1f42;
+  --story-grad-2:   #1b2a5e;
+  --quote-bg:       linear-gradient(145deg, #0f1f42 0%, #1b2a5e 100%);
+  --quote-text:     #faf6e8;
+  --wishes-bg-1:    #0f1f42;
+  --wishes-bg-2:    #1b2a5e;
+  --footer-bg:      #0f1f42;
+  --footer-text:    #faf6e8;
+  --footer-text-muted: rgba(250,246,232,0.55);
+
+  --hero-bg-1:      #0f1f42;
+  --hero-bg-2:      #1b2a5e;
+  --hero-bg-3:      #0f1f42;
+}
+[data-theme="traditional"][data-mode="dark"] {
+  --accent:         #c5a028;
+  --accent-dark:    #9a7c20;
+  --accent-light:   #d8bc6a;
+  --accent-muted:   #1c1800;
+  --accent-text:    #0f0a00;
+  --accent-shadow:  rgba(197,160,40,0.3);
+  --accent-glow:    rgba(197,160,40,0.1);
+
+  --bg:             #080c18;
+  --surface:        #0f1525;
+  --surface-variant:#141c30;
+  --border:         #1e2840;
+
+  --text:           #e8edf8;
+  --text-muted:     #5a6a88;
+
+  --nav-bg:         rgba(8,12,24,0.94);
+  --story-bg:       #04060c;
+  --story-grad-1:   #04060c;
+  --story-grad-2:   #080c18;
+  --quote-bg:       linear-gradient(145deg, #04060c 0%, #080c18 100%);
+  --quote-text:     #e8edf8;
+  --wishes-bg-1:    #04060c;
+  --wishes-bg-2:    #080c18;
+  --footer-bg:      #04060c;
+  --footer-text:    #e8edf8;
+  --footer-text-muted: rgba(232,237,248,0.4);
+
+  --hero-bg-1:      #080c18;
+  --hero-bg-2:      #0f1525;
+  --hero-bg-3:      #080c18;
+}

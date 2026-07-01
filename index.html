@@ -1,0 +1,772 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="luxury" data-mode="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="You are cordially invited to celebrate the wedding of Amelia & Sebastian — a day of love, joy, and new beginnings." />
+  <title>Amelia & Sebastian — Wedding Invitation</title>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500&family=Jost:wght@200;300;400;500;600&family=Great+Vibes&display=swap" rel="stylesheet" />
+
+  <!-- CSS Files -->
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/themes.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+</head>
+<body>
+
+<!-- ═══════════════════════ LOADING SCREEN ═══════════════════════ -->
+<div id="loading-screen" class="loading-screen">
+  <div class="loading-inner">
+    <div class="loading-rings">
+      <div class="ring ring-1"></div>
+      <div class="ring ring-2"></div>
+      <div class="ring ring-3"></div>
+    </div>
+    <div class="loading-monogram">A <span>&</span> S</div>
+    <div class="loading-text">We're getting ready for you...</div>
+    <div class="loading-bar" id="loading-bar"><div class="loading-progress" id="loading-progress"></div></div>
+    <button class="btn btn-primary" id="btn-enter" style="display:none; margin-top:24px; opacity:0; transform:translateY(10px); transition:all 0.5s ease;">Open Invitation</button>
+  </div>
+</div>
+
+<!-- ═══════════════════════ CONTROLS BAR ═══════════════════════ -->
+<div id="controls-bar" class="controls-bar">
+  <!-- Theme Mode Toggle -->
+  <button id="mode-toggle" class="ctrl-btn" title="Toggle Dark/Light Mode" aria-label="Toggle theme mode">
+    <svg id="sun-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+    <svg id="moon-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" style="display:none"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+  </button>
+
+  <!-- Music Toggle -->
+  <button id="music-toggle" class="ctrl-btn music-btn" title="Toggle Background Music" aria-label="Toggle music">
+    <div class="music-bars" id="music-bars">
+      <span></span><span></span><span></span><span></span><span></span>
+    </div>
+    <svg id="music-off-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" style="display:none"><line x1="1" y1="1" x2="23" y2="23"/><path d="M9 9v3a3 3 0 0 0 5.12 2.12M15 9.34V4a3 3 0 0 0-5.94-.6"/><path d="M17 16.95A7 7 0 0 1 5 12v-2m14 0v2a7 7 0 0 1-.11 1.23"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>
+  </button>
+
+  <!-- Theme Selector -->
+  <div class="theme-selector">
+    <button class="ctrl-btn theme-btn" title="Change Color Theme" id="theme-trigger" aria-label="Change theme">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+    </button>
+    <div class="theme-dropdown" id="theme-dropdown">
+      <button class="theme-option active" data-theme="luxury" title="Luxury Theme">
+        <span class="swatch" style="background:linear-gradient(135deg,#c8a96e,#1a1208)"></span>
+        <span>Luxury</span>
+      </button>
+      <button class="theme-option" data-theme="floral" title="Floral Theme">
+        <span class="swatch" style="background:linear-gradient(135deg,#e8a4b8,#5c3d4e)"></span>
+        <span>Floral</span>
+      </button>
+      <button class="theme-option" data-theme="minimalist" title="Minimalist Theme">
+        <span class="swatch" style="background:linear-gradient(135deg,#b5c4b1,#2c3e2d)"></span>
+        <span>Minimalist</span>
+      </button>
+      <button class="theme-option" data-theme="traditional" title="Traditional Theme">
+        <span class="swatch" style="background:linear-gradient(135deg,#c5a028,#1b2a5e)"></span>
+        <span>Traditional</span>
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════ FLOATING NAV ═══════════════════════ -->
+<nav id="floating-nav" class="floating-nav" aria-label="Page navigation">
+  <div class="nav-logo">A<span>&</span>S</div>
+  <div class="nav-links">
+    <a href="#hero" class="nav-link active" data-section="hero">Home</a>
+    <a href="#story" class="nav-link" data-section="story">Story</a>
+    <a href="#events" class="nav-link" data-section="events">Events</a>
+    <a href="#gallery" class="nav-link" data-section="gallery">Gallery</a>
+    <a href="#rsvp" class="nav-link" data-section="rsvp">RSVP</a>
+    <a href="#wishes" class="nav-link" data-section="wishes">Wishes</a>
+  </div>
+  <div class="nav-progress">
+    <div class="progress-bar" id="progress-bar"></div>
+  </div>
+  <button class="nav-hamburger" id="hamburger" aria-label="Open menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- Mobile Nav Overlay -->
+<div id="mobile-nav-overlay" class="mobile-nav-overlay">
+  <button class="mobile-nav-close" id="mobile-close" aria-label="Close menu">✕</button>
+  <div class="mobile-nav-monogram">A <span>&</span> S</div>
+  <nav class="mobile-nav-links">
+    <a href="#hero" class="mobile-link">Home</a>
+    <a href="#story" class="mobile-link">Our Story</a>
+    <a href="#events" class="mobile-link">Events</a>
+    <a href="#gallery" class="mobile-link">Gallery</a>
+    <a href="#rsvp" class="mobile-link">RSVP</a>
+    <a href="#wishes" class="mobile-link">Wishes</a>
+    <a href="#gifts" class="mobile-link">Gifts</a>
+  </nav>
+  <div class="mobile-nav-date">Saturday, 14 June 2026</div>
+</div>
+
+<!-- Audio Element -->
+<audio id="bg-music" loop preload="none">
+  <source src="https://ia800109.us.archive.org/24/items/canon-in-d/Johann_Pachelbel_-_Canon_in_D-128.mp3" type="audio/mpeg" />
+</audio>
+
+<!-- ═══════════════════════ HERO SECTION ═══════════════════════ -->
+<section id="hero" class="hero-section">
+  <div class="hero-bg" id="hero-bg">
+    <div class="hero-overlay"></div>
+    <div class="hero-particles" id="particles-container"></div>
+    <!-- Decorative SVG floral corners -->
+    <div class="hero-deco top-left">
+      <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg"><path d="M10,10 Q60,10 60,60 Q60,10 110,10 Q60,10 60,-40 Q60,10 10,10 Z" fill="none" stroke="currentColor" stroke-width="0.8" opacity="0.4"/><circle cx="60" cy="10" r="3" fill="currentColor" opacity="0.4"/><path d="M0,0 Q30,30 0,60 Q30,30 60,60 Q30,30 60,0 Q30,30 0,0 Z" fill="none" stroke="currentColor" stroke-width="0.5" opacity="0.3" transform="translate(15,15)"/></svg>
+    </div>
+    <div class="hero-deco top-right">
+      <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg"><path d="M10,10 Q60,10 60,60 Q60,10 110,10 Q60,10 60,-40 Q60,10 10,10 Z" fill="none" stroke="currentColor" stroke-width="0.8" opacity="0.4" transform="scale(-1,1) translate(-200,0)"/><circle cx="140" cy="10" r="3" fill="currentColor" opacity="0.4"/></svg>
+    </div>
+    <div class="hero-deco bottom-left">
+      <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg"><path d="M10,10 Q60,10 60,60 Q60,10 110,10 Q60,10 60,-40 Q60,10 10,10 Z" fill="none" stroke="currentColor" stroke-width="0.8" opacity="0.4" transform="scale(1,-1) translate(0,-200)"/></svg>
+    </div>
+    <div class="hero-deco bottom-right">
+      <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg"><path d="M10,10 Q60,10 60,60 Q60,10 110,10 Q60,10 60,-40 Q60,10 10,10 Z" fill="none" stroke="currentColor" stroke-width="0.8" opacity="0.4" transform="scale(-1,-1) translate(-200,-200)"/></svg>
+    </div>
+  </div>
+
+  <div class="hero-content">
+    <p class="hero-pre reveal-up" style="animation-delay:0.2s">Together with their families</p>
+    <div class="hero-names reveal-up" style="animation-delay:0.4s">
+      <span class="name-groom">Sebastian</span>
+      <div class="ampersand-wrap">
+        <span class="hero-ampersand">&</span>
+        <div class="amp-ring"></div>
+      </div>
+      <span class="name-bride">Amelia</span>
+    </div>
+    <p class="hero-tagline reveal-up" style="animation-delay:0.6s">invite you to share in the joy of their marriage</p>
+    <div class="hero-divider reveal-up" style="animation-delay:0.8s">
+      <span class="divider-line"></span>
+      <span class="divider-diamond">◆</span>
+      <span class="divider-line"></span>
+    </div>
+    <div class="hero-date reveal-up" style="animation-delay:1.0s">
+      <span class="date-day">Saturday</span>
+      <span class="date-num">14</span>
+      <span class="date-month-year">June · 2026</span>
+    </div>
+    <p class="hero-location reveal-up" style="animation-delay:1.2s">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="14" height="14"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+      The Grand Palais, Vienna, Austria
+    </p>
+    <div class="hero-cta reveal-up" style="animation-delay:1.4s">
+      <a href="#rsvp" class="btn btn-primary" id="hero-rsvp-btn">
+        <span>Kindly RSVP</span>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+      <a href="#story" class="btn btn-outline" id="hero-story-btn">Our Story</a>
+    </div>
+  </div>
+
+  <div class="hero-scroll-hint reveal-up" style="animation-delay:2s">
+    <span>Scroll to explore</span>
+    <div class="scroll-mouse">
+      <div class="scroll-wheel"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════ COUNTDOWN SECTION ═══════════════════════ -->
+<section id="countdown" class="countdown-section">
+  <div class="countdown-bg-text">FOREVER</div>
+  <div class="container">
+    <p class="section-label reveal-fade">The day is approaching</p>
+    <h2 class="section-title reveal-up">Counting Down To Our Day</h2>
+    <div class="countdown-grid reveal-up" style="animation-delay:0.2s">
+      <div class="countdown-item">
+        <div class="countdown-number" id="cnt-days">00</div>
+        <div class="countdown-label">Days</div>
+      </div>
+      <div class="countdown-sep">:</div>
+      <div class="countdown-item">
+        <div class="countdown-number" id="cnt-hours">00</div>
+        <div class="countdown-label">Hours</div>
+      </div>
+      <div class="countdown-sep">:</div>
+      <div class="countdown-item">
+        <div class="countdown-number" id="cnt-minutes">00</div>
+        <div class="countdown-label">Minutes</div>
+      </div>
+      <div class="countdown-sep">:</div>
+      <div class="countdown-item">
+        <div class="countdown-number" id="cnt-seconds">00</div>
+        <div class="countdown-label">Seconds</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════ COUPLE SECTION ═══════════════════════ -->
+<section id="couple" class="couple-section">
+  <div class="section-floral-top">
+    <svg viewBox="0 0 400 80" xmlns="http://www.w3.org/2000/svg"><path d="M0,40 Q50,0 100,40 Q150,80 200,40 Q250,0 300,40 Q350,80 400,40" fill="none" stroke="currentColor" stroke-width="1" opacity="0.3"/><circle cx="100" cy="40" r="3" fill="currentColor" opacity="0.3"/><circle cx="200" cy="40" r="3" fill="currentColor" opacity="0.3"/><circle cx="300" cy="40" r="3" fill="currentColor" opacity="0.3"/></svg>
+  </div>
+  <div class="container">
+    <p class="section-label reveal-fade">The Couple</p>
+    <h2 class="section-title reveal-up">Two Hearts, One Love</h2>
+    <div class="couple-grid">
+      <!-- Groom -->
+      <div class="person-card reveal-left">
+        <div class="person-img-wrap">
+          <div class="person-img-frame">
+            <img src="assets/groom.jpg" alt="Sebastian — The Groom" class="person-img" id="groom-photo" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'" />
+            <div class="person-img-placeholder" style="display:none">
+              <span>Sebastian</span>
+            </div>
+          </div>
+          <div class="person-img-ornament"></div>
+        </div>
+        <div class="person-info">
+          <p class="person-role">The Groom</p>
+          <h3 class="person-name">Sebastian William</h3>
+          <p class="person-lineage">Son of Mr. Richard & Mrs. Catherine Clarke</p>
+          <p class="person-bio">A passionate architect who believes that love, like great design, is built on trust, patience, and attention to every perfect detail.</p>
+          <div class="person-social">
+            <a href="#" class="social-link" aria-label="Instagram">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Center Decoration -->
+      <div class="couple-center reveal-fade" style="animation-delay:0.3s">
+        <div class="couple-rings">
+          <div class="ring-outer"></div>
+          <div class="ring-inner"></div>
+          <div class="heart-center">♡</div>
+        </div>
+        <div class="couple-date-badge">
+          <span class="badge-num">14</span>
+          <span class="badge-text">June<br>2026</span>
+        </div>
+      </div>
+
+      <!-- Bride -->
+      <div class="person-card reveal-right">
+        <div class="person-img-wrap">
+          <div class="person-img-frame">
+            <img src="assets/bride.jpg" alt="Amelia — The Bride" class="person-img" id="bride-photo" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'" />
+            <div class="person-img-placeholder" style="display:none">
+              <span>Amelia</span>
+            </div>
+          </div>
+          <div class="person-img-ornament"></div>
+        </div>
+        <div class="person-info">
+          <p class="person-role">The Bride</p>
+          <h3 class="person-name">Amelia Rose</h3>
+          <p class="person-lineage">Daughter of Mr. James & Mrs. Eleanor Whitfield</p>
+          <p class="person-bio">A photographer with a heart full of stories — she found her most beautiful chapter in the eyes of the man who makes ordinary moments feel like poetry.</p>
+          <div class="person-social">
+            <a href="#" class="social-link" aria-label="Instagram">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════ LOVE STORY TIMELINE ═══════════════════════ -->
+<section id="story" class="story-section">
+  <div class="story-parallax-bg" id="story-parallax"></div>
+  <div class="container">
+    <p class="section-label reveal-fade" style="color:var(--accent-light)">Our Journey</p>
+    <h2 class="section-title reveal-up" style="color:#fff">A Story Worth Telling</h2>
+
+    <div class="timeline">
+      <div class="timeline-center-line"></div>
+
+      <div class="timeline-item left reveal-left">
+        <div class="timeline-content">
+          <div class="timeline-icon">✈️</div>
+          <div class="timeline-year">2019</div>
+          <h3 class="timeline-title">First Meeting</h3>
+          <p class="timeline-text">We met by chance at a coffee shop in Vienna during a rainy November afternoon. He borrowed her umbrella. She never asked for it back.</p>
+        </div>
+        <div class="timeline-dot"></div>
+      </div>
+
+      <div class="timeline-item right reveal-right">
+        <div class="timeline-dot"></div>
+        <div class="timeline-content">
+          <div class="timeline-icon">🌹</div>
+          <div class="timeline-year">2020</div>
+          <h3 class="timeline-title">First Date</h3>
+          <p class="timeline-text">A candlelit dinner at La Maison followed by a walk along the Danube. He brought white roses. She wore her grandmother's pearls. Neither wanted the night to end.</p>
+        </div>
+      </div>
+
+      <div class="timeline-item left reveal-left">
+        <div class="timeline-content">
+          <div class="timeline-icon">🏖️</div>
+          <div class="timeline-year">2022</div>
+          <h3 class="timeline-title">Adventures Together</h3>
+          <p class="timeline-text">From the cobblestones of Prague to the sunsets of Santorini — every journey confirmed that home was wherever they were together.</p>
+        </div>
+        <div class="timeline-dot"></div>
+      </div>
+
+      <div class="timeline-item right reveal-right">
+        <div class="timeline-dot"></div>
+        <div class="timeline-content">
+          <div class="timeline-icon">💍</div>
+          <div class="timeline-year">2024</div>
+          <h3 class="timeline-title">The Proposal</h3>
+          <p class="timeline-text">On a rooftop garden overlooking Vienna, under a sky full of stars and fairy lights, he got down on one knee. Through happy tears, she said yes.</p>
+        </div>
+      </div>
+
+      <div class="timeline-item left reveal-left">
+        <div class="timeline-content">
+          <div class="timeline-icon">⛪</div>
+          <div class="timeline-year">2026</div>
+          <h3 class="timeline-title">Forever Begins</h3>
+          <p class="timeline-text">And now, surrounded by family and friends, they begin the most beautiful chapter of all — a lifetime of love, laughter, and endless adventure.</p>
+        </div>
+        <div class="timeline-dot"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════ EVENTS SECTION ═══════════════════════ -->
+<section id="events" class="events-section">
+  <div class="container">
+    <p class="section-label reveal-fade">Save The Date</p>
+    <h2 class="section-title reveal-up">Ceremony & Celebration</h2>
+    <p class="section-subtitle reveal-up" style="animation-delay:0.1s">Join us for a day filled with love, joy, and beautiful memories</p>
+
+    <div class="events-grid">
+      <!-- Holy Matrimony -->
+      <div class="event-card reveal-up" style="animation-delay:0.1s">
+        <div class="event-card-inner">
+          <div class="event-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="32" height="32"><path d="M18 3l-6 6-6-6"/><path d="M6 21V9l6-6 6 6v12a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2z"/><rect x="9" y="12" width="6" height="9"/></svg>
+          </div>
+          <div class="event-badge">Holy Matrimony</div>
+          <h3 class="event-title">Church Ceremony</h3>
+          <div class="event-details">
+            <div class="event-detail-row">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="16" height="16"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+              <span>Saturday, 14 June 2026</span>
+            </div>
+            <div class="event-detail-row">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="16" height="16"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              <span>10:00 AM — 12:00 PM</span>
+            </div>
+            <div class="event-detail-row">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="16" height="16"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              <span>St. Stephen's Cathedral<br>Stephansplatz 3, Vienna</span>
+            </div>
+          </div>
+          <a href="https://maps.google.com/?q=St+Stephens+Cathedral+Vienna" target="_blank" class="event-map-btn" rel="noopener">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="14" height="14"><polygon points="3 11 22 2 13 21 11 13 3 11"/></svg>
+            Get Directions
+          </a>
+        </div>
+      </div>
+
+      <!-- Reception -->
+      <div class="event-card event-card--featured reveal-up" style="animation-delay:0.2s">
+        <div class="event-card-ribbon">Featured</div>
+        <div class="event-card-inner">
+          <div class="event-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="32" height="32"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+          </div>
+          <div class="event-badge">Wedding Reception</div>
+          <h3 class="event-title">Grand Gala Dinner</h3>
+          <div class="event-details">
+            <div class="event-detail-row">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="16" height="16"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+              <span>Saturday, 14 June 2026</span>
+            </div>
+            <div class="event-detail-row">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="16" height="16"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              <span>07:00 PM — 11:00 PM</span>
+            </div>
+            <div class="event-detail-row">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="16" height="16"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              <span>The Grand Palais Vienna<br>Parkring 16, 1010 Vienna</span>
+            </div>
+          </div>
+          <a href="https://maps.google.com/?q=Grand+Palais+Vienna" target="_blank" class="event-map-btn" rel="noopener">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="14" height="14"><polygon points="3 11 22 2 13 21 11 13 3 11"/></svg>
+            Get Directions
+          </a>
+        </div>
+      </div>
+
+      <!-- Pre-Wedding -->
+      <div class="event-card reveal-up" style="animation-delay:0.3s">
+        <div class="event-card-inner">
+          <div class="event-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="32" height="32"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          </div>
+          <div class="event-badge">Pre-Wedding</div>
+          <h3 class="event-title">Bridal Brunch</h3>
+          <div class="event-details">
+            <div class="event-detail-row">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="16" height="16"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+              <span>Friday, 13 June 2026</span>
+            </div>
+            <div class="event-detail-row">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="16" height="16"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              <span>11:00 AM — 2:00 PM</span>
+            </div>
+            <div class="event-detail-row">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="16" height="16"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              <span>Café Central Vienna<br>Herrengasse 14, Vienna</span>
+            </div>
+          </div>
+          <a href="https://maps.google.com/?q=Cafe+Central+Vienna" target="_blank" class="event-map-btn" rel="noopener">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="14" height="14"><polygon points="3 11 22 2 13 21 11 13 3 11"/></svg>
+            Get Directions
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════ GALLERY SECTION ═══════════════════════ -->
+<section id="gallery" class="gallery-section">
+  <div class="container">
+    <p class="section-label reveal-fade">Captured Moments</p>
+    <h2 class="section-title reveal-up">Our Photo Gallery</h2>
+    <p class="section-subtitle reveal-up" style="animation-delay:0.1s">A glimpse into our journey of love</p>
+
+    <div class="gallery-filters reveal-fade" style="animation-delay:0.2s">
+      <button class="filter-btn active" data-filter="all">All</button>
+      <button class="filter-btn" data-filter="candid">Candid</button>
+      <button class="filter-btn" data-filter="engagement">Engagement</button>
+      <button class="filter-btn" data-filter="travel">Travel</button>
+    </div>
+
+    <div class="gallery-grid" id="gallery-grid">
+      <div class="gallery-item" data-category="engagement" data-index="0">
+        <div class="gallery-img-wrap">
+          <img src="assets/gallery-1.jpg" alt="Engagement shoot in Vienna" loading="lazy" onerror="this.parentElement.style.background='linear-gradient(135deg,var(--accent-muted) 0%, var(--accent) 100%)'" />
+          <div class="gallery-overlay">
+            <button class="gallery-zoom" aria-label="View photo">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="24" height="24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+      <div class="gallery-item gallery-item--wide" data-category="travel" data-index="1">
+        <div class="gallery-img-wrap">
+          <img src="assets/gallery-2.jpg" alt="Santorini sunset" loading="lazy" onerror="this.parentElement.style.background='linear-gradient(135deg,var(--accent) 0%,var(--accent-dark) 100%)'" />
+          <div class="gallery-overlay">
+            <button class="gallery-zoom" aria-label="View photo">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="24" height="24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+      <div class="gallery-item" data-category="candid" data-index="2">
+        <div class="gallery-img-wrap">
+          <img src="assets/gallery-3.jpg" alt="Candid laughter" loading="lazy" onerror="this.parentElement.style.background='linear-gradient(135deg,var(--surface-variant) 0%, var(--accent-muted) 100%)'" />
+          <div class="gallery-overlay">
+            <button class="gallery-zoom" aria-label="View photo">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="24" height="24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+      <div class="gallery-item gallery-item--tall" data-category="engagement" data-index="3">
+        <div class="gallery-img-wrap">
+          <img src="assets/gallery-4.jpg" alt="Proposal moment" loading="lazy" onerror="this.parentElement.style.background='linear-gradient(180deg,var(--accent-muted) 0%, var(--accent-dark) 100%)'" />
+          <div class="gallery-overlay">
+            <button class="gallery-zoom" aria-label="View photo">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="24" height="24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+      <div class="gallery-item" data-category="travel" data-index="4">
+        <div class="gallery-img-wrap">
+          <img src="assets/gallery-5.svg" alt="Prague adventures" loading="lazy" onerror="this.parentElement.style.background='linear-gradient(135deg,var(--accent) 0%,var(--surface-variant) 100%)'" />
+          <div class="gallery-overlay">
+            <button class="gallery-zoom" aria-label="View photo">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="24" height="24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+      <div class="gallery-item" data-category="candid" data-index="5">
+        <div class="gallery-img-wrap">
+          <img src="assets/gallery-6.svg" alt="Together forever" loading="lazy" onerror="this.parentElement.style.background='linear-gradient(135deg,var(--accent-dark) 0%, var(--accent) 100%)'" />
+          <div class="gallery-overlay">
+            <button class="gallery-zoom" aria-label="View photo">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="24" height="24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Lightbox -->
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Photo lightbox">
+  <button class="lightbox-close" id="lightbox-close" aria-label="Close lightbox">✕</button>
+  <button class="lightbox-prev" id="lightbox-prev" aria-label="Previous photo">‹</button>
+  <button class="lightbox-next" id="lightbox-next" aria-label="Next photo">›</button>
+  <div class="lightbox-img-wrap"><img id="lightbox-img" src="" alt="Gallery photo enlarged" /></div>
+</div>
+
+<!-- ═══════════════════════ QUOTE SECTION ═══════════════════════ -->
+<section class="quote-section">
+  <div class="quote-parallax" id="quote-parallax"></div>
+  <div class="container quote-container reveal-fade">
+    <div class="quote-mark">"</div>
+    <blockquote class="quote-text">
+      I have waited all my life for you. Every heartbreak, every wrong turn, every sleepless night was leading me to you. You are my answered prayer, my greatest adventure, and my most beloved home.
+    </blockquote>
+    <cite class="quote-cite">— Sebastian, in his vows</cite>
+  </div>
+</section>
+
+<!-- ═══════════════════════ RSVP SECTION ═══════════════════════ -->
+<section id="rsvp" class="rsvp-section">
+  <div class="container">
+    <p class="section-label reveal-fade">Kindly Respond</p>
+    <h2 class="section-title reveal-up">Will You Join Us?</h2>
+    <p class="section-subtitle reveal-up" style="animation-delay:0.1s">Please let us know by <strong>1st May 2026</strong> so we can ensure the perfect celebration</p>
+
+    <div class="rsvp-wrapper reveal-up" style="animation-delay:0.2s">
+      <div class="rsvp-decoration">
+        <div class="rsvp-deco-ring rsvp-deco-ring--1"></div>
+        <div class="rsvp-deco-ring rsvp-deco-ring--2"></div>
+      </div>
+
+      <form class="rsvp-form" id="rsvp-form" action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
+        <div class="rsvp-form-grid" style="grid-template-columns: 1fr;">
+          <div class="form-group">
+            <label class="form-label" for="rsvp-name">Full Name *</label>
+            <input type="text" id="rsvp-name" name="name" class="form-input" placeholder="Your full name" required autocomplete="name" />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="rsvp-email">Email Address *</label>
+            <input type="email" id="rsvp-email" name="email" class="form-input" placeholder="your@email.com" required autocomplete="email" />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="rsvp-guest">Number of Guests</label>
+            <select id="rsvp-guest" name="guests" class="form-input form-select">
+              <option value="1">1 Person (Just Me)</option>
+              <option value="2" selected>2 People</option>
+              <option value="3">3 People</option>
+              <option value="4">4 People</option>
+              <option value="5+">5+ People</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group form-group--attendance">
+          <label class="form-label">Attendance *</label>
+          <div class="attendance-options">
+            <label class="attendance-option" for="attend-yes">
+              <input type="radio" id="attend-yes" name="attendance" value="yes" required />
+              <span class="attendance-card">
+                <span class="attendance-emoji">🥂</span>
+                <span class="attendance-text">Joyfully Accept</span>
+              </span>
+            </label>
+            <label class="attendance-option" for="attend-no">
+              <input type="radio" id="attend-no" name="attendance" value="no" />
+              <span class="attendance-card">
+                <span class="attendance-emoji">💌</span>
+                <span class="attendance-text">Regretfully Decline</span>
+              </span>
+            </label>
+          </div>
+        </div>
+
+        <div class="form-footer">
+          <button type="submit" class="btn btn-primary btn-lg" id="rsvp-submit">
+            <span class="btn-text">Send RSVP</span>
+            <span class="btn-loading" style="display:none">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18" class="spin"><path d="M21 12A9 9 0 0 1 3 12"/></svg>
+              Sending...
+            </span>
+          </button>
+        </div>
+
+        <div class="form-success" id="rsvp-success" style="display:none">
+          <div class="success-icon">🥂</div>
+          <h3>Thank You, <span id="success-name"></span>!</h3>
+          <p>Your RSVP has been received with love. We can't wait to celebrate with you!</p>
+          <button class="btn btn-outline" id="rsvp-reset" type="button">Submit Another Response</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════ GIFT REGISTRY ═══════════════════════ -->
+<section id="gifts" class="gifts-section">
+  <div class="container">
+    <p class="section-label reveal-fade">Gifts & Blessings</p>
+    <h2 class="section-title reveal-up">Wedding Registry</h2>
+    <p class="section-subtitle reveal-up" style="animation-delay:0.1s">Your presence is our greatest gift. Should you wish to honour us further, we are grateful for any blessing.</p>
+
+    <div class="gifts-grid">
+      <div class="gift-card reveal-up" style="animation-delay:0.1s">
+        <div class="gift-icon">🏠</div>
+        <h3 class="gift-title">Honeymoon Fund</h3>
+        <p class="gift-desc">Help us create memories on our dream honeymoon in the Maldives and Bali.</p>
+        <a href="#" class="btn btn-outline btn-sm">Contribute →</a>
+      </div>
+      <div class="gift-card reveal-up" style="animation-delay:0.2s">
+        <div class="gift-icon">💝</div>
+        <h3 class="gift-title">Cash Gift</h3>
+        <p class="gift-desc">A contribution towards our new home and life together is warmly appreciated.</p>
+        <div class="bank-details">
+          <p><strong>Bank:</strong> Erste Bank</p>
+          <p><strong>Account:</strong> AT60 1200 0100 3100 9876</p>
+          <p><strong>Name:</strong> Sebastian & Amelia Clarke</p>
+          <button class="copy-btn" data-copy="AT60 1200 0100 3100 9876" id="copy-iban">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="14" height="14"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            Copy IBAN
+          </button>
+        </div>
+      </div>
+      <div class="gift-card reveal-up" style="animation-delay:0.3s">
+        <div class="gift-icon">📦</div>
+        <h3 class="gift-title">Wishlist</h3>
+        <p class="gift-desc">Browse our curated registry for our new home — from kitchen essentials to art pieces.</p>
+        <a href="#" class="btn btn-outline btn-sm">View Wishlist →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════ WISHES / GUESTBOOK ═══════════════════════ -->
+<section id="wishes" class="wishes-section">
+  <div class="wishes-bg"></div>
+  <div class="container">
+    <p class="section-label reveal-fade" style="color:var(--accent-light)">Guestbook</p>
+    <h2 class="section-title reveal-up" style="color:#fff">Leave Your Wishes</h2>
+    <p class="section-subtitle reveal-up" style="animation-delay:0.1s;color:rgba(255,255,255,0.7)">Your words will be treasured forever in our hearts</p>
+
+    <div class="wishes-layout">
+      <!-- Wish Form -->
+      <div class="wish-form-wrap reveal-left">
+        <form class="wish-form" id="wish-form" action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
+          <div class="form-group">
+            <label class="form-label" for="wish-name">Your Name *</label>
+            <input type="text" id="wish-name" name="name" class="form-input" placeholder="Your beautiful name" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="wish-relation">Relation to Couple</label>
+            <select id="wish-relation" name="relation" class="form-input form-select">
+              <option value="friend">Friend</option>
+              <option value="family">Family</option>
+              <option value="colleague">Colleague</option>
+              <option value="other">Other</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="wish-text">Your Wish *</label>
+            <textarea id="wish-text" name="wish" class="form-input form-textarea" placeholder="Write your warm wishes, prayers, or memories for the couple..." rows="5" required></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary" id="wish-submit">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+            Send Love
+          </button>
+        </form>
+      </div>
+
+      <!-- Wishes Display -->
+      <div class="wishes-display reveal-right">
+        <div class="wishes-list" id="wishes-list">
+          <div class="wish-card">
+            <div class="wish-header">
+              <div class="wish-avatar">E</div>
+              <div>
+                <div class="wish-name">Eleanor</div>
+                <div class="wish-meta">Family · 2 days ago</div>
+              </div>
+              <div class="wish-heart"><button class="like-btn" type="button" aria-label="Like">❤️ <span class="like-count">24</span></button></div>
+            </div>
+            <p class="wish-text">"May your love be like a fine wine — growing richer, deeper, and more beautiful with every passing year. We are so proud of you both."</p>
+          </div>
+          <div class="wish-card">
+            <div class="wish-header">
+              <div class="wish-avatar">J</div>
+              <div>
+                <div class="wish-name">James & Olivia</div>
+                <div class="wish-meta">Friends · 3 days ago</div>
+              </div>
+              <div class="wish-heart"><button class="like-btn" type="button" aria-label="Like">❤️ <span class="like-count">18</span></button></div>
+            </div>
+            <p class="wish-text">"Watching your love story unfold has been one of life's greatest privileges. Here's to forever and every beautiful moment in between! 🥂"</p>
+          </div>
+          <div class="wish-card">
+            <div class="wish-header">
+              <div class="wish-avatar">R</div>
+              <div>
+                <div class="wish-name">Richard</div>
+                <div class="wish-meta">Family · 5 days ago</div>
+              </div>
+              <div class="wish-heart"><button class="like-btn" type="button" aria-label="Like">❤️ <span class="like-count">42</span></button></div>
+            </div>
+            <p class="wish-text">"Sebastian, you have found your greatest treasure. Amelia, you are the answer to every prayer this family has ever said. We love you both dearly."</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════ FOOTER / CLOSING ═══════════════════════ -->
+<footer class="footer-section">
+  <div class="footer-floral">
+    <svg viewBox="0 0 800 120" xmlns="http://www.w3.org/2000/svg" class="footer-wave"><path d="M0,60 Q100,0 200,60 Q300,120 400,60 Q500,0 600,60 Q700,120 800,60 L800,120 L0,120 Z" fill="currentColor" opacity="0.05"/></svg>
+  </div>
+  <div class="container footer-container">
+    <div class="footer-monogram">A <span>&</span> S</div>
+    <p class="footer-date">Saturday, 14 June 2026</p>
+    <div class="footer-divider">
+      <span class="divider-line"></span>
+      <span class="divider-diamond">◆</span>
+      <span class="divider-line"></span>
+    </div>
+    <p class="footer-quote">"Two souls, one heart, forever entwined."</p>
+    <div class="footer-links">
+      <a href="#hero" class="footer-link">Home</a>
+      <a href="#story" class="footer-link">Story</a>
+      <a href="#events" class="footer-link">Events</a>
+      <a href="#rsvp" class="footer-link">RSVP</a>
+    </div>
+    <p class="footer-credit">Crafted with love · <a href="#" class="footer-credit-link">Premium Wedding Template</a></p>
+  </div>
+  <canvas id="confetti-canvas" class="confetti-canvas"></canvas>
+</footer>
+
+<!-- Scroll to top -->
+<button id="scroll-top" class="scroll-top-btn" aria-label="Scroll to top" title="Back to top">
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20"><polyline points="18 15 12 9 6 15"/></svg>
+</button>
+
+<!-- Scripts -->
+<script src="js/animations.js"></script>
+<script src="js/main.js"></script>
+<script src="js/music.js"></script>
+<script src="js/themes.js"></script>
+</body>
+</html>

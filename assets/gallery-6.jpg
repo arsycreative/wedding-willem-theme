@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="800" viewBox="0 0 800 800">
+  <defs>
+    <radialGradient id="g6" cx="50%" cy="50%" r="70%">
+      <stop offset="0%" style="stop-color:#3d2515"/>
+      <stop offset="100%" style="stop-color:#0e0b06"/>
+    </radialGradient>
+  </defs>
+  <rect width="800" height="800" fill="url(#g6)"/>
+  <text x="400" y="380" text-anchor="middle" font-family="Georgia,serif" font-size="48" fill="rgba(200,169,110,0.4)" font-style="italic">♡</text>
+  <text x="400" y="440" text-anchor="middle" font-family="Georgia,serif" font-size="24" fill="rgba(255,255,255,0.3)">Forever Together</text>
+</svg>
